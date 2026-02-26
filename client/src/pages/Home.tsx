@@ -1,16 +1,19 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
 // Images
 import heroImg from "@/assets/images/hero.jpg";
-import residentialImg from "@/assets/images/residential.jpg";
-import commercialImg from "@/assets/images/commercial.jpg";
-import developmentImg from "@/assets/images/development.jpg";
+import project1 from "@/assets/images/project_1.jpg";
+import project2 from "@/assets/images/project_2.jpg";
+import project3 from "@/assets/images/project_3.jpg";
+import project4 from "@/assets/images/project_4.jpg";
+import project5 from "@/assets/images/project_5.jpg";
+import project6 from "@/assets/images/project_6.jpg";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -24,184 +27,130 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-background/95 backdrop-blur-md border-b py-4' : 'bg-transparent text-white py-6'}`}>
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-700 ${scrolled ? 'bg-background/80 backdrop-blur-xl border-b py-4' : 'bg-transparent py-8'}`}>
         <div className="container mx-auto px-6 flex items-center justify-between">
           <Link href="/">
-            <a className="font-heading text-2xl md:text-3xl font-bold tracking-wider uppercase" data-testid="nav-logo">Rami Builders</a>
+            <a className="font-heading text-xl md:text-2xl font-bold tracking-tighter" data-testid="nav-logo">RAMI BUILDERS</a>
           </Link>
           
-          <div className="hidden md:flex space-x-10 text-sm font-medium uppercase tracking-widest">
-            <a href="#divisions" className="hover:text-primary transition-colors" data-testid="nav-link-divisions">Divisions</a>
-            <a href="#rules" className="hover:text-primary transition-colors" data-testid="nav-link-rules">Our Rules</a>
-            <a href="#contact" className="hover:text-primary transition-colors" data-testid="nav-link-contact">Contact</a>
+          <div className="hidden md:flex space-x-12 text-[11px] font-bold uppercase tracking-[0.2em]">
+            <a href="#work" className="hover:opacity-50 transition-opacity" data-testid="nav-link-work">Our Work</a>
+            <a href="#services" className="hover:opacity-50 transition-opacity" data-testid="nav-link-services">Services</a>
+            <a href="#contact" className="hover:opacity-50 transition-opacity" data-testid="nav-link-contact">Contact</a>
           </div>
 
-          <Button 
-            variant={scrolled ? "default" : "secondary"} 
-            className="hidden md:flex rounded-none font-heading uppercase tracking-widest"
-            data-testid="nav-button-contact"
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            Let's Talk
-          </Button>
-
           <button 
-            className="md:hidden z-50" 
+            className="md:hidden" 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             data-testid="button-mobile-menu"
           >
-            {mobileMenuOpen ? <X className="w-8 h-8 text-foreground" /> : <Menu className="w-8 h-8" />}
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-background flex flex-col items-center justify-center space-y-8 p-6 md:hidden">
-          <a href="#divisions" onClick={() => setMobileMenuOpen(false)} className="text-3xl font-heading font-bold uppercase tracking-wider hover:text-primary transition-colors">Divisions</a>
-          <a href="#rules" onClick={() => setMobileMenuOpen(false)} className="text-3xl font-heading font-bold uppercase tracking-wider hover:text-primary transition-colors">Our Rules</a>
-          <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="text-3xl font-heading font-bold uppercase tracking-wider hover:text-primary transition-colors">Contact</a>
-          <Button 
-            size="lg"
-            className="rounded-none font-heading uppercase tracking-widest w-full mt-8"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-            }}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed inset-0 z-40 bg-background flex flex-col items-start justify-center p-12 space-y-8 md:hidden"
           >
-            Let's Talk
-          </Button>
-        </div>
-      )}
+            <a href="#work" onClick={() => setMobileMenuOpen(false)} className="text-5xl font-bold tracking-tighter">OUR WORK</a>
+            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="text-5xl font-bold tracking-tighter">SERVICES</a>
+            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="text-5xl font-bold tracking-tighter">CONTACT</a>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };
 
 const Hero = () => {
   return (
-    <section className="relative h-screen w-full flex items-end pb-24 md:pb-32 overflow-hidden">
-      <div className="absolute inset-0">
+    <section className="relative h-[90vh] w-full flex flex-col justify-center overflow-hidden bg-white text-black">
+      <div className="absolute inset-0 opacity-10">
         <motion.img 
-          initial={{ scale: 1.1 }}
+          initial={{ scale: 1.05 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
+          transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
           src={heroImg} 
-          alt="Modern building" 
-          className="w-full h-full object-cover" 
+          className="w-full h-full object-cover grayscale" 
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
       </div>
       <div className="container relative z-10 mx-auto px-6">
-        <motion.h1 
-          initial={{ opacity: 0, y: 50 }}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-6xl md:text-8xl lg:text-[10rem] font-heading font-bold text-white uppercase leading-[0.85] max-w-6xl"
+          className="max-w-4xl"
         >
-          Built like<br/>
-          <span className="text-primary">New Yorkers.</span><br/>
-          No BS.
-        </motion.h1>
-      </div>
-    </section>
-  );
-};
-
-const Intro = () => {
-  return (
-    <section className="py-32 bg-background">
-      <div className="container mx-auto px-6 max-w-5xl text-center">
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl md:text-5xl font-medium leading-tight mb-12"
-        >
-          A full service general contracting firm driven by communication and defined by results. We partner with clients to bring vision and execution into perfect alignment.
-        </motion.h2>
-        <motion.div 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
-          <Button 
-            variant="outline" 
-            size="lg" 
-            className="rounded-none border-foreground text-foreground hover:bg-foreground hover:text-background font-heading uppercase tracking-widest gap-3 h-14 px-8 text-sm md:text-base"
-            data-testid="button-explore-portfolio"
-          >
-            Explore our portfolio <ArrowRight className="w-5 h-5" />
-          </Button>
+          <h1 className="text-6xl md:text-8xl lg:text-[10rem] font-bold leading-[0.85] tracking-tighter mb-8">
+            REFINING<br/>HOMES.
+          </h1>
+          <p className="text-lg md:text-xl font-medium max-w-xl opacity-80 leading-relaxed mb-12">
+            Professional general contracting specializing in high-end residential renovations and bespoke interior works. Defined by precision and transparency.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <Button 
+              className="rounded-full bg-black text-white hover:opacity-80 px-8 h-14 text-sm font-bold uppercase tracking-widest"
+              onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              View Projects
+            </Button>
+            <Button 
+              variant="outline"
+              className="rounded-full border-black text-black hover:bg-black hover:text-white px-8 h-14 text-sm font-bold uppercase tracking-widest"
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Contact Us
+            </Button>
+          </div>
         </motion.div>
       </div>
     </section>
   );
 };
 
-const Divisions = () => {
-  const divisions = [
-    {
-      title: "Residential",
-      desc: "Specializing in complex, high-end residential renovations that range from combining units to adding new levels above or below.",
-      img: residentialImg
-    },
-    {
-      title: "Commercial",
-      desc: "Delivering elevated commercial spaces — from food and beverage to offices, lobbies, and fitness centers.",
-      img: commercialImg
-    },
-    {
-      title: "Development",
-      desc: "Constructing ground-up developments with the expertise and certification to build to Passive House standards.",
-      img: developmentImg
-    }
+const ProjectGrid = () => {
+  const projects = [
+    { title: "Upper East Side", location: "Manhattan", img: project1 },
+    { title: "Brooklyn Townhouse", location: "Williamsburg", img: project2 },
+    { title: "Penthouse Loft", location: "SoHo", img: project3 },
+    { title: "Modern Kitchen", location: "Tribeca", img: project4 },
+    { title: "Master Suite", location: "West Village", img: project5 },
+    { title: "Boutique Office", location: "Flatiron", img: project6 },
   ];
 
   return (
-    <section id="divisions" className="py-32 bg-muted/30">
+    <section id="work" className="py-24 bg-background">
       <div className="container mx-auto px-6">
-        <div className="mb-20 grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
-          <div>
-            <motion.h2 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold uppercase leading-none"
-            >
-              Three distinct<br/>divisions.
-            </motion.h2>
-          </div>
-          <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="text-right"
-          >
-            <p className="text-2xl md:text-4xl font-light text-muted-foreground uppercase tracking-wide">Big vision. <span className="text-foreground font-bold">Zero excuses.</span></p>
-          </motion.div>
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+          <h2 className="text-5xl md:text-7xl font-bold tracking-tighter uppercase">Recent<br/>Projects</h2>
+          <p className="text-muted-foreground text-[10px] uppercase tracking-[0.3em] font-bold">New York City</p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          {divisions.map((div, i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
+          {projects.map((project, i) => (
             <motion.div 
               key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ delay: i * 0.2, duration: 0.6 }}
-              className="group relative h-[500px] md:h-[700px] overflow-hidden"
-              data-testid={`card-division-${div.title.toLowerCase()}`}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: i * 0.1 }}
+              className="group relative aspect-[4/5] overflow-hidden bg-muted cursor-pointer"
             >
-              <img src={div.img} alt={div.title} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent transition-opacity duration-500" />
+              <img 
+                src={project.img} 
+                alt={project.title} 
+                className="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" 
+              />
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               
-              <div className="absolute inset-0 p-8 flex flex-col justify-end">
-                <div className="transform transition-transform duration-500 translate-y-8 group-hover:translate-y-0">
-                  <h3 className="text-3xl md:text-4xl font-heading font-bold text-white uppercase mb-4 tracking-wider">{div.title}</h3>
-                  <p className="text-white/80 text-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 line-clamp-4">{div.desc}</p>
-                </div>
+              <div className="absolute bottom-0 left-0 w-full p-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                <p className="text-white text-[9px] uppercase tracking-[0.4em] font-bold mb-2">{project.location}</p>
+                <h3 className="text-white text-3xl font-bold tracking-tighter">{project.title}</h3>
               </div>
             </motion.div>
           ))}
@@ -211,43 +160,32 @@ const Divisions = () => {
   );
 };
 
-const Rules = () => {
-  const rules = [
-    { title: "Communicate early", desc: "We keep you in the loop from day one so nothing feels unclear or unexpected." },
-    { title: "Build together", desc: "We work side-by-side with you and your team so decisions are fast and aligned." },
-    { title: "Finish Strong", desc: "We stay locked in through the last detail, because the ending matters as much as the start." }
+const Services = () => {
+  const services = [
+    "Residential Renovation",
+    "Interior Remodeling",
+    "Custom Kitchens",
+    "Luxury Bathrooms",
+    "Bespoke Millwork",
+    "Interior Architecture"
   ];
 
   return (
-    <section id="rules" className="py-32 bg-foreground text-background">
+    <section id="services" className="py-32 bg-zinc-950 text-white">
       <div className="container mx-auto px-6">
-        <div className="max-w-5xl mb-24">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold uppercase leading-[0.9]"
-          >
-            Plan together.<br/>
-            <span className="text-primary">Lead with truth.</span><br/>
-            Deliver solutions.
-          </motion.h2>
-          <p className="text-2xl mt-6 text-background/60 uppercase tracking-widest font-heading">It's how we build.</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-24">
-          {rules.map((rule, i) => (
+        <h2 className="text-[10px] uppercase tracking-[0.5em] font-bold mb-24 opacity-30">Our Services</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-1">
+          {services.map((service, i) => (
             <motion.div 
               key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.2 }}
-              className="border-t-4 border-primary pt-8"
-              data-testid={`card-rule-${i}`}
+              transition={{ delay: i * 0.1 }}
+              className="group flex items-center justify-between py-10 border-t border-white/5 hover:border-white transition-colors cursor-default"
             >
-              <h3 className="text-3xl font-heading font-bold uppercase mb-6 tracking-wide">{rule.title}</h3>
-              <p className="text-background/70 text-xl leading-relaxed">{rule.desc}</p>
+              <h3 className="text-2xl md:text-3xl font-bold tracking-tighter uppercase transition-transform duration-300 group-hover:translate-x-4">{service}</h3>
+              <Plus className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity" />
             </motion.div>
           ))}
         </div>
@@ -258,88 +196,43 @@ const Rules = () => {
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-32 bg-background border-t border-border">
-      <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20">
-        <div>
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold uppercase mb-8 leading-[0.9]"
-          >
-            Got a project?<br/>
-            <span className="text-primary">Let's talk.</span>
-          </motion.h2>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-lg">
-            We value your vision and promise to deliver excellence from the ground up.
-          </p>
-          <div className="space-y-6 text-lg">
-            <div className="flex flex-col">
-              <span className="font-heading uppercase tracking-widest text-sm text-muted-foreground mb-1">Email</span>
-              <a href="mailto:info@ramibuilders.com" className="text-2xl font-medium hover:text-primary transition-colors">info@ramibuilders.com</a>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-heading uppercase tracking-widest text-sm text-muted-foreground mb-1">Phone</span>
-              <a href="tel:+15551234567" className="text-2xl font-medium hover:text-primary transition-colors">(555) 123-4567</a>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-heading uppercase tracking-widest text-sm text-muted-foreground mb-1">Office</span>
-              <span className="text-xl">New York, NY</span>
+    <section id="contact" className="py-32 bg-background">
+      <div className="container mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24">
+          <div>
+            <h2 className="text-6xl md:text-8xl font-bold tracking-tighter uppercase mb-12">Let's Talk<br/>Detail</h2>
+            <div className="space-y-12">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.4em] font-bold text-muted-foreground mb-4">Inquiries</p>
+                <a href="mailto:hello@ramibuilders.com" className="text-2xl md:text-3xl font-medium border-b border-foreground/20 pb-1 hover:border-foreground transition-all">hello@ramibuilders.com</a>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.4em] font-bold text-muted-foreground mb-4">Office</p>
+                <p className="text-2xl md:text-3xl font-medium">New York City, NY</p>
+              </div>
             </div>
           </div>
+          
+          <div className="bg-zinc-50 p-12 border border-border">
+            <form className="space-y-12" onSubmit={(e) => e.preventDefault()}>
+              <div className="space-y-2">
+                <label className="text-[10px] uppercase tracking-[0.4em] font-bold opacity-30">Full Name</label>
+                <Input className="bg-transparent border-t-0 border-x-0 border-b border-foreground/10 rounded-none focus-visible:ring-0 focus-visible:border-foreground h-12 px-0 text-xl font-medium" />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] uppercase tracking-[0.4em] font-bold opacity-30">Email Address</label>
+                <Input type="email" className="bg-transparent border-t-0 border-x-0 border-b border-foreground/10 rounded-none focus-visible:ring-0 focus-visible:border-foreground h-12 px-0 text-xl font-medium" />
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] uppercase tracking-[0.4em] font-bold opacity-30">Project Vision</label>
+                <Textarea className="bg-transparent border-t-0 border-x-0 border-b border-foreground/10 rounded-none focus-visible:ring-0 focus-visible:border-foreground min-h-[100px] px-0 text-xl font-medium resize-none shadow-none" />
+              </div>
+              <Button className="w-full h-16 rounded-none bg-black text-white hover:opacity-90 font-bold uppercase tracking-widest text-xs">
+                Send Inquiry
+              </Button>
+            </form>
+          </div>
         </div>
-        
-        <motion.div 
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          className="bg-card p-8 md:p-12 border border-border"
-        >
-          <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="space-y-3">
-                <label className="text-sm font-heading font-bold uppercase tracking-wider text-muted-foreground">First Name</label>
-                <Input 
-                  className="rounded-none border-b-2 border-t-0 border-l-0 border-r-0 border-border focus-visible:ring-0 focus-visible:border-primary px-0 bg-transparent text-lg shadow-none h-12" 
-                  placeholder="John" 
-                  data-testid="input-firstname"
-                />
-              </div>
-              <div className="space-y-3">
-                <label className="text-sm font-heading font-bold uppercase tracking-wider text-muted-foreground">Last Name</label>
-                <Input 
-                  className="rounded-none border-b-2 border-t-0 border-l-0 border-r-0 border-border focus-visible:ring-0 focus-visible:border-primary px-0 bg-transparent text-lg shadow-none h-12" 
-                  placeholder="Doe" 
-                  data-testid="input-lastname"
-                />
-              </div>
-            </div>
-            <div className="space-y-3">
-              <label className="text-sm font-heading font-bold uppercase tracking-wider text-muted-foreground">Email</label>
-              <Input 
-                type="email" 
-                className="rounded-none border-b-2 border-t-0 border-l-0 border-r-0 border-border focus-visible:ring-0 focus-visible:border-primary px-0 bg-transparent text-lg shadow-none h-12" 
-                placeholder="john@example.com" 
-                data-testid="input-email"
-              />
-            </div>
-            <div className="space-y-3">
-              <label className="text-sm font-heading font-bold uppercase tracking-wider text-muted-foreground">Project Details</label>
-              <Textarea 
-                className="rounded-none border-b-2 border-t-0 border-l-0 border-r-0 border-border focus-visible:ring-0 focus-visible:border-primary px-0 bg-transparent text-lg min-h-[120px] shadow-none resize-none" 
-                placeholder="Tell us about your vision..." 
-                data-testid="input-details"
-              />
-            </div>
-            <Button 
-              size="lg" 
-              className="w-full rounded-none font-heading uppercase tracking-widest text-lg h-16 mt-4"
-              data-testid="button-submit-contact"
-            >
-              Submit Inquiry
-            </Button>
-          </form>
-        </motion.div>
       </div>
     </section>
   );
@@ -347,15 +240,20 @@ const Contact = () => {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-white">
+    <div className="min-h-screen bg-background text-foreground selection:bg-black selection:text-white">
       <Navbar />
       <Hero />
-      <Intro />
-      <Divisions />
-      <Rules />
+      <ProjectGrid />
+      <Services />
       <Contact />
-      <footer className="py-12 text-center text-sm font-heading tracking-widest uppercase text-muted-foreground border-t border-border bg-background">
-        <p>© {new Date().getFullYear()} Rami Builders. All rights reserved.</p>
+      <footer className="py-20 bg-background border-t border-border">
+        <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+          <p className="text-[10px] uppercase tracking-[0.4em] font-bold opacity-30">© 2024 RAMI BUILDERS</p>
+          <div className="flex space-x-12 text-[10px] uppercase tracking-[0.4em] font-bold">
+            <a href="#" className="hover:opacity-40 transition-opacity">Instagram</a>
+            <a href="#" className="hover:opacity-40 transition-opacity">LinkedIn</a>
+          </div>
+        </div>
       </footer>
     </div>
   );
