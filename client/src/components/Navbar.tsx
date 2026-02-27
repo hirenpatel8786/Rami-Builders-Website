@@ -34,18 +34,18 @@ const Navbar = () => {
       )}>
         <div className="container mx-auto px-6 flex items-center justify-between">
           <Link href="/">
-            <a className="font-heading text-xl md:text-2xl font-bold tracking-tighter" data-testid="nav-logo">RAMI BUILDERS</a>
+            <div className="font-heading text-xl md:text-2xl font-bold tracking-tighter cursor-pointer" data-testid="nav-logo">RAMI BUILDERS</div>
           </Link>
           
           <div className="hidden md:flex space-x-12 text-[11px] font-bold uppercase tracking-[0.2em]">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
-                <a className={cn(
-                  "hover:opacity-50 transition-opacity",
+                <div className={cn(
+                  "hover:opacity-50 transition-opacity cursor-pointer",
                   location === link.href && "opacity-40"
                 )}>
                   {link.label}
-                </a>
+                </div>
               </Link>
             ))}
           </div>
@@ -70,12 +70,12 @@ const Navbar = () => {
           >
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href}>
-                <a 
+                <div 
                   onClick={() => setMobileMenuOpen(false)} 
-                  className="text-5xl font-bold tracking-tighter uppercase"
+                  className="text-5xl font-bold tracking-tighter uppercase cursor-pointer"
                 >
                   {link.label}
-                </a>
+                </div>
               </Link>
             ))}
           </motion.div>
