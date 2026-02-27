@@ -115,12 +115,12 @@ const Hero = () => {
 
 const ProjectGrid = () => {
   const projects = [
-    { title: "Upper East Side", location: "Manhattan", img: project1 },
-    { title: "Brooklyn Townhouse", location: "Williamsburg", img: project2 },
-    { title: "Penthouse Loft", location: "SoHo", img: project3 },
-    { title: "Modern Kitchen", location: "Tribeca", img: project4 },
-    { title: "Master Suite", location: "West Village", img: project5 },
-    { title: "Boutique Office", location: "Flatiron", img: project6 },
+    { id: "upper-east-side", title: "Upper East Side", location: "Manhattan", img: project1 },
+    { id: "brooklyn-townhouse", title: "Brooklyn Townhouse", location: "Williamsburg", img: project2 },
+    { id: "penthouse-loft", title: "Penthouse Loft", location: "SoHo", img: project3 },
+    { id: "modern-kitchen", title: "Modern Kitchen", location: "Tribeca", img: project4 },
+    { id: "master-suite", title: "Master Suite", location: "West Village", img: project5 },
+    { id: "boutique-office", title: "Boutique Office", location: "Flatiron", img: project6 },
   ];
 
   return (
@@ -133,26 +133,27 @@ const ProjectGrid = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
           {projects.map((project, i) => (
-            <motion.div 
-              key={i}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: i * 0.1 }}
-              className="group relative aspect-[4/5] overflow-hidden bg-muted cursor-pointer"
-            >
-              <img 
-                src={project.img} 
-                alt={project.title} 
-                className="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" 
-              />
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              
-              <div className="absolute bottom-0 left-0 w-full p-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                <p className="text-white text-[9px] uppercase tracking-[0.4em] font-bold mb-2">{project.location}</p>
-                <h3 className="text-white text-3xl font-bold tracking-tighter">{project.title}</h3>
-              </div>
-            </motion.div>
+            <Link key={i} href={`/project/${project.id}`}>
+              <motion.div 
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: i * 0.1 }}
+                className="group relative aspect-[4/5] overflow-hidden bg-muted cursor-pointer"
+              >
+                <img 
+                  src={project.img} 
+                  alt={project.title} 
+                  className="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" 
+                />
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                
+                <div className="absolute bottom-0 left-0 w-full p-8 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                  <p className="text-white text-[9px] uppercase tracking-[0.4em] font-bold mb-2">{project.location}</p>
+                  <h3 className="text-white text-3xl font-bold tracking-tighter">{project.title}</h3>
+                </div>
+              </motion.div>
+            </Link>
           ))}
         </div>
       </div>
