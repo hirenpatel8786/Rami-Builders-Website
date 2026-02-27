@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { motion } from "framer-motion";
+import Navbar from "@/components/Navbar";
+import { Plus } from "lucide-react";
 
 // Images
 import heroImg from "@/assets/images/hero.jpg";
@@ -14,58 +12,6 @@ import project3 from "@/assets/images/project_3.jpg";
 import project4 from "@/assets/images/project_4.jpg";
 import project5 from "@/assets/images/project_5.jpg";
 import project6 from "@/assets/images/project_6.jpg";
-
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  return (
-    <>
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-700 ${scrolled ? 'bg-background/80 backdrop-blur-xl border-b py-4' : 'bg-transparent py-8'}`}>
-        <div className="container mx-auto px-6 flex items-center justify-between">
-          <Link href="/">
-            <a className="font-heading text-xl md:text-2xl font-bold tracking-tighter" data-testid="nav-logo">RAMI BUILDERS</a>
-          </Link>
-          
-          <div className="hidden md:flex space-x-12 text-[11px] font-bold uppercase tracking-[0.2em]">
-            <a href="#work" className="hover:opacity-50 transition-opacity" data-testid="nav-link-work">Our Work</a>
-            <a href="#services" className="hover:opacity-50 transition-opacity" data-testid="nav-link-services">Services</a>
-            <a href="#contact" className="hover:opacity-50 transition-opacity" data-testid="nav-link-contact">Contact</a>
-          </div>
-
-          <button 
-            className="md:hidden" 
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            data-testid="button-mobile-menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </nav>
-
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 bg-background flex flex-col items-start justify-center p-12 space-y-8 md:hidden"
-          >
-            <a href="#work" onClick={() => setMobileMenuOpen(false)} className="text-5xl font-bold tracking-tighter">OUR WORK</a>
-            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="text-5xl font-bold tracking-tighter">SERVICES</a>
-            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="text-5xl font-bold tracking-tighter">CONTACT</a>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
-  );
-};
 
 const Hero = () => {
   return (
@@ -93,19 +39,18 @@ const Hero = () => {
             Professional general contracting specializing in high-end residential renovations and bespoke interior works. Defined by precision and transparency.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button 
-              className="rounded-full bg-black text-white hover:opacity-80 px-8 h-14 text-sm font-bold uppercase tracking-widest"
+            <button 
+              className="rounded-full bg-black text-white hover:opacity-80 px-8 h-14 text-sm font-bold uppercase tracking-widest transition-all"
               onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
             >
               View Projects
-            </Button>
-            <Button 
-              variant="outline"
-              className="rounded-full border-black text-black hover:bg-black hover:text-white px-8 h-14 text-sm font-bold uppercase tracking-widest"
+            </button>
+            <button 
+              className="rounded-full border border-black text-black hover:bg-black hover:text-white px-8 h-14 text-sm font-bold uppercase tracking-widest transition-all"
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             >
               Contact Us
-            </Button>
+            </button>
           </div>
         </motion.div>
       </div>
@@ -161,40 +106,6 @@ const ProjectGrid = () => {
   );
 };
 
-const Services = () => {
-  const services = [
-    "Residential Renovation",
-    "Interior Remodeling",
-    "Custom Kitchens",
-    "Luxury Bathrooms",
-    "Bespoke Millwork",
-    "Interior Architecture"
-  ];
-
-  return (
-    <section id="services" className="py-32 bg-zinc-950 text-white">
-      <div className="container mx-auto px-6">
-        <h2 className="text-[10px] uppercase tracking-[0.5em] font-bold mb-24 opacity-30">Our Services</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-1">
-          {services.map((service, i) => (
-            <motion.div 
-              key={i}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="group flex items-center justify-between py-10 border-t border-white/5 hover:border-white transition-colors cursor-default"
-            >
-              <h3 className="text-2xl md:text-3xl font-bold tracking-tighter uppercase transition-transform duration-300 group-hover:translate-x-4">{service}</h3>
-              <Plus className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity" />
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
 const Contact = () => {
   return (
     <section id="contact" className="py-32 bg-background">
@@ -218,19 +129,19 @@ const Contact = () => {
             <form className="space-y-12" onSubmit={(e) => e.preventDefault()}>
               <div className="space-y-2">
                 <label className="text-[10px] uppercase tracking-[0.4em] font-bold opacity-30">Full Name</label>
-                <Input className="bg-transparent border-t-0 border-x-0 border-b border-foreground/10 rounded-none focus-visible:ring-0 focus-visible:border-foreground h-12 px-0 text-xl font-medium" />
+                <input className="w-full bg-transparent border-t-0 border-x-0 border-b border-foreground/10 focus:outline-none focus:border-foreground h-12 px-0 text-xl font-medium transition-all" />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] uppercase tracking-[0.4em] font-bold opacity-30">Email Address</label>
-                <Input type="email" className="bg-transparent border-t-0 border-x-0 border-b border-foreground/10 rounded-none focus-visible:ring-0 focus-visible:border-foreground h-12 px-0 text-xl font-medium" />
+                <input type="email" className="w-full bg-transparent border-t-0 border-x-0 border-b border-foreground/10 focus:outline-none focus:border-foreground h-12 px-0 text-xl font-medium transition-all" />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] uppercase tracking-[0.4em] font-bold opacity-30">Project Vision</label>
-                <Textarea className="bg-transparent border-t-0 border-x-0 border-b border-foreground/10 rounded-none focus-visible:ring-0 focus-visible:border-foreground min-h-[100px] px-0 text-xl font-medium resize-none shadow-none" />
+                <textarea className="w-full bg-transparent border-t-0 border-x-0 border-b border-foreground/10 focus:outline-none focus:border-foreground min-h-[100px] px-0 text-xl font-medium resize-none shadow-none transition-all" />
               </div>
-              <Button className="w-full h-16 rounded-none bg-black text-white hover:opacity-90 font-bold uppercase tracking-widest text-xs">
+              <button className="w-full h-16 rounded-none bg-black text-white hover:opacity-90 font-bold uppercase tracking-widest text-xs transition-all">
                 Send Inquiry
-              </Button>
+              </button>
             </form>
           </div>
         </div>
@@ -245,7 +156,6 @@ export default function Home() {
       <Navbar />
       <Hero />
       <ProjectGrid />
-      <Services />
       <Contact />
       <footer className="py-20 bg-background border-t border-border">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">

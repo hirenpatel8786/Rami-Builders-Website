@@ -1,9 +1,9 @@
 import { useRoute, Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Navbar from "@/components/Navbar";
 
-// Images (using the same ones as Home for consistency)
+// Images
 import project1 from "@/assets/images/project_1.jpg";
 import project2 from "@/assets/images/project_2.jpg";
 import project3 from "@/assets/images/project_3.jpg";
@@ -76,27 +76,13 @@ const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white selection:bg-white selection:text-black">
-      {/* Navigation Header */}
-      <nav className="fixed top-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5 py-4">
-        <div className="container mx-auto px-6 flex items-center justify-between">
-          <div className="flex space-x-8 text-[11px] font-bold uppercase tracking-[0.2em]">
-            <Link href="/" className="hover:opacity-50 transition-opacity">Home</Link>
-            <Link href="/" className="hover:opacity-50 transition-opacity">About</Link>
-            <Link href="/" className="hover:opacity-50 transition-opacity">Projects</Link>
-          </div>
-          <Link href="/" className="font-heading text-xl font-bold tracking-tighter">RAMI BUILDERS</Link>
-          <Button variant="outline" className="rounded-none border-white/20 text-white hover:bg-white hover:text-black text-[10px] uppercase tracking-widest px-6">
-            Contact
-          </Button>
-        </div>
-      </nav>
-
-      <main className="pt-32 pb-20">
+      <Navbar />
+      <main className="pt-40 pb-20">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 mb-20">
             {/* Left Sidebar Info */}
             <div className="lg:col-span-3">
-              <div className="bg-white/5 p-8 border border-white/5 space-y-8 h-fit sticky top-32">
+              <div className="bg-white/5 p-8 border border-white/5 space-y-8 h-fit sticky top-40">
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.3em] font-bold opacity-30 mb-2">Client</p>
                   <p className="text-xl font-medium">{project.client}</p>
